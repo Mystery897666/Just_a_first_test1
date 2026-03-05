@@ -3,7 +3,7 @@
 <suite name="My Suite">
     <test name="My Tests">
         <classes>
-            <class name="IframeMtsTest"/>
+            <class name="WikiMainPageTest"/>
         </classes>
     </test>
 </suite>

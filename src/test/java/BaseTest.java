@@ -1,17 +1,16 @@
-
 import framework.DriverStart;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import pages.MtsMainPage;
+import pages.WikiMainPage;
 
 public class BaseTest {
-    protected MtsMainPage mtsMainPage;
+    protected WikiMainPage wikiMainPage;
 
     @BeforeMethod
     public void setUp() {
         DriverStart.getInstance();
-        mtsMainPage = new MtsMainPage();
-        mtsMainPage.clickCookiesButton();
+        wikiMainPage = new WikiMainPage();
+       // wikiMainPage.clickCookiesButton();
     }
 
     @AfterMethod(alwaysRun = true)
