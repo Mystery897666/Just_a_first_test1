@@ -32,5 +32,4 @@ public class WikiMainPage extends BasePage {
     }
 
 
-
 }

@@ -3,7 +3,7 @@
 <suite name="My Suite">
     <test name="My Tests">
         <classes>
-            <class name="WikiMainPageTest"/>
+            <class name="VokaMainPageTest"/>
         </classes>
     </test>
 </suite>

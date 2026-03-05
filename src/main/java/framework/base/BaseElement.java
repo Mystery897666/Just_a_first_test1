@@ -10,7 +10,9 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class BaseElement {
     static Duration WAIT_TIME = Duration.ofSeconds(4);
@@ -90,5 +92,47 @@ public class BaseElement {
         } catch (Exception e) {
             System.out.println("Произошла непредвиденная ошибка при переключении на фрейм: " + e.getMessage());
         }
+    }
+//    // Универсальный сборщик атрибутов (например, href)
+//    public List<String> getChildAttributes(By childLocator, String attribute) {
+//        waitElementDisplayed();
+//        // Находим основной элемент по его локатору, а внутри него — список детей
+//        return findElement().findElements(childLocator).stream()
+//                .map(element -> element.getAttribute(attribute))
+//                .collect(Collectors.toList());
+//    }
+//
+//    // Универсальный сборщик текста
+//    public List<String> getChildTexts(By childLocator) {
+//        waitElementDisplayed();
+//        return findElement().findElements(childLocator).stream()
+//                .map(WebElement::getText)
+//                .collect(Collectors.toList());
+//    }
+//
+//    // Добавь это в BaseElement.java
+//    public List<WebElement> getChildElements(By childLocator) {
+//        waitElementDisplayed();
+//        return findElement().findElements(childLocator);
+//    }
+//
+//    public List<String[]> getChildTextsAndAttributes(By childLocator, String attribute) {
+//        waitElementDisplayed(); // Ждем появления контейнера (атлас-листа)
+//        return findElement().findElements(childLocator).stream()
+//                .map(el -> new String[]{el.getText(), el.getAttribute(attribute)})
+//                .collect(Collectors.toList());
+//    }
+
+    public List<String[]> getChildrenData(String... tags) {
+        waitElementDisplayed(); // Ждем сам атлас-лист
+        // Формируем внутренний поиск по тегам (p, a и т.д.)
+        // Это позволит тебе не писать XPath в пейдже
+        List<WebElement> elements = new ArrayList<>();
+        for (String tag : tags) {
+            elements.addAll(findElement().findElements(By.tagName(tag)));
+        }
+        return elements.stream()
+                .map(el -> new String[]{el.getText(), el.getAttribute("href")})
+                .collect(Collectors.toList());
     }
 }
